@@ -93,7 +93,7 @@ export default function HomePage() {
       <section className="relative min-h-[60vh] sm:min-h-[78vh] overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/image/hero-1.png"
+            src="/image/hero-1.jpg"
             alt="ซาลาเปาและสินค้าไลฟ์สไตล์ของปอ.การเปา"
             fill
             priority
