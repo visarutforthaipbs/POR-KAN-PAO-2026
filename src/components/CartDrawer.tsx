@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/store/cart";
-import { formatPrice } from "@/lib/supabase";
+import { formatPrice, getFirstImageUrl } from "@/lib/supabase";
 import Link from "next/link";
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -128,8 +128,16 @@ export default function CartDrawer() {
                       exit={{ opacity: 0, y: -10 }}
                       className="flex gap-4 p-3 bg-primary-light/10 rounded-2xl"
                     >
-                      <div className="w-20 h-20 bg-primary-light/30 rounded-xl flex items-center justify-center text-3xl shrink-0">
-                        🥟
+                      <div className="w-20 h-20 bg-primary-light/30 rounded-xl overflow-hidden flex items-center justify-center text-3xl shrink-0">
+                        {getFirstImageUrl(item.product.image_url) ? (
+                          <img
+                            src={getFirstImageUrl(item.product.image_url)!}
+                            alt={item.product.name_th}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <span>🥟</span>
+                        )}
                       </div>
                       <div className="flex-1 min-w-0">
                         <h3 className="font-semibold text-dark text-sm truncate">
