@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Por Kan Pao
 
-## Getting Started
+Next.js 16 storefront for Por Kan Pao with:
 
-First, run the development server:
+- customer-facing home, products, about, cart, and checkout flows
+- Supabase-backed products, orders, auth, and storage
+- admin product management with image uploads
+- PromptPay QR support during checkout
+
+## Stack
+
+- Next.js 16 App Router
+- React 19
+- Tailwind CSS 4
+- Supabase
+- Zustand
+- Framer Motion
+
+## Environment Variables
+
+Create `.env.local` from `.env.example` and fill in real values:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Required variables:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_PROMPTPAY_ID`
+- `NEXT_PUBLIC_SUPABASE_PRODUCTS_BUCKET` default is `products`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supabase Setup
 
-## Learn More
+This app expects these Supabase resources:
 
-To learn more about Next.js, take a look at the following resources:
+- table `products`
+- table `orders`
+- bucket `slips`
+- bucket `products`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For Vercel compatibility, product images now upload to Supabase Storage instead of the local filesystem.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Minimum storage expectations:
 
-## Deploy on Vercel
+- `slips` bucket accessible for checkout slip uploads and public URL reads
+- `products` bucket accessible for admin image uploads and public URL reads
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+If uploads use the anon key directly, configure Storage policies so the intended users can upload safely.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Local Development
+
+Install dependencies and start the app:
+
+```bash
+npm install
+npm run dev
+```
+
+Useful commands:
+
+```bash
+npm run lint
+npm run build
+```
+
+## GitHub Prep
+
+Before pushing:
+
+1. Confirm `.env.local` is not committed.
+2. Commit `.env.example` so deployment variables are documented.
+3. Commit `package-lock.json` so Vercel uses the same dependency graph.
+4. Push the repository to GitHub.
+
+Suggested first push flow:
+
+```bash
+git init
+git add .
+git commit -m "Prepare app for Vercel deployment"
+git branch -M main
+git remote add origin <your-github-repo-url>
+git push -u origin main
+```
+
+## Deploy to Vercel
+
+1. Import the GitHub repository into Vercel.
+2. Framework preset: `Next.js`.
+3. Add the same environment variables from `.env.local` into Vercel for Production, Preview, and Development as needed.
+4. Deploy.
+
+## Post-Deploy Checks
+
+After deployment, verify:
+
+1. Home page renders correctly.
+2. Product data loads from Supabase.
+3. Checkout can generate PromptPay QR.
+4. Slip upload works.
+5. Admin login works.
+6. Admin product image upload writes to the Supabase `products` bucket.
+
+## Notes
+
+- Do not store secrets in committed files.
+- Vercel serverless functions should not be used for persistent local file storage.
+- If you later want stricter admin uploads, move product uploads behind a server-side authenticated flow using a service role key stored only in Vercel.

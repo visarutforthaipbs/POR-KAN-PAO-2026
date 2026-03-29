@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-primary: #047442;
+  --color-primary-light: #b6daa3;
+  --color-dark: #2d271c;
+  --color-background: #ffffff;
+  --color-foreground: #2d271c;
+  --font-sans: var(--font-krub), "Krub", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Semantic tokens — error / warning / stock states */
+  --color-error-bg: #fff1ea;
+  --color-error-border: #f5c8b6;
+  --color-error-text: #8d3d20;
+  --color-warning-bg: #ffe2d6;
+  --color-warning-text: #9e3f23;
+  --color-stock-in-bg: #ddf1d2;
+  --color-stock-out-bg: #ffe2d6;
+  --color-stock-out-text: #9e3f23;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keyboard focus visibility baseline */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--color-primary) 45%, white);
+  outline-offset: 2px;
+}
+
+/* Improve touch target size on interactive controls */
+button,
+a {
+  min-height: 40px;
+}
+
+/* Respect reduced-motion preferences — disables CSS keyframe animations (e.g. footer bounce) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thai body text needs generous line-height to prevent ascender/descender collisions */
+p, li {
+  line-height: 1.75;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
